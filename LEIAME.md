@@ -115,13 +115,18 @@ existir. Depois baixe o `PZBackup-vX.Y.Z.zip` em
 bash install.sh
 ```
 
-O instalador acha sua pasta `Zomboid`, instala o mod e o script e mostra o comando
-certinho pra colar na Steam: botão direito em **Project Zomboid → Propriedades →
-Geral → Opções de inicialização**:
+O instalador acha sua pasta `Zomboid` (Steam nativa ou Flatpak), instala o script e
+grava a **opção de inicialização** da Steam sozinho:
 
 ```
 /home/SEU_USUARIO/Zomboid/pz-backup.sh game %command%
 ```
+
+Ele só consegue fazer isso com a **Steam fechada** (a Steam sobrescreve a configuração
+ao fechar). Se a Steam estiver aberta, feche-a e rode `bash install.sh` de novo. Ou cole
+a linha à mão: botão direito em **Project Zomboid → Propriedades → Geral → Opções de
+inicialização**. Se o item da Workshop estiver inscrito, o instalador não copia o mod
+para `mods/` (mesmo Mod ID, eles brigariam).
 
 Pronto: daqui pra frente é só jogar pela Steam normalmente. O script liga junto com
 o jogo e desliga quando ele fecha.
