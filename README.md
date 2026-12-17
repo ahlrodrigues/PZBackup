@@ -5,7 +5,7 @@
 **Downloads:** <https://github.com/ahlrodrigues/PZBackup/releases> ·
 **Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3821180981> ·
 *Português:* [LEIAME.md](LEIAME.md)
-Version 1.7.0 · Mod ID `PZBackupAHLR` · Workshop ID `3821180981` · [MIT](LICENSE) license · Build 42
+Version 1.8.0 · Mod ID `PZBackupAHLR` · Workshop ID `3821180981` · [MIT](LICENSE) license · Build 42
 
 You spent three weeks building the perfect base. Double fence, farm, generator,
 enough canned beans to survive the apocalypse twice. Then you opened one door
@@ -305,7 +305,7 @@ it just kills you again. So, while your character is **in danger**, the automati
 | Danger | When |
 |---|---|
 | Zombies | Chasing you, or alive within 8 tiles on the same floor |
-| Panic | 50% or more |
+| Panic | 50% or more (the level is set in Options; default 50%) |
 | Bleeding | Any body part bleeding |
 | Fire | You're on fire |
 | Health | Below 25% |

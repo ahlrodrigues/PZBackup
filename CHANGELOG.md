@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [1.8.0] - 2026-12-16
+
+- **Panic level is now a dropdown in Options**: *Panic level that postpones automatic backups*
+  (Off, 25%, 50% default, 75%, 100%). It used to be fixed at 50%. "Off" ignores panic only;
+  zombies, bleeding, fire and low health still postpone the automatic backup.
+- **Fixed: the mod and the script didn't talk on newer game builds** (Flatpak Steam included).
+  The mod writes its files to `Zomboid/mod_storage/<mod id>/`, but the script read and wrote
+  `Zomboid/Lua/`, so automatic backups never started, F8 showed "script parado" and the
+  auto-restore on death never got its request. The script now uses whichever of the two folders
+  the mod last wrote to.
+
 ## [1.7.0] - 2026-11-12
 
 ### Added
@@ -256,6 +267,7 @@ First public release.
 - Installers for Linux (native and Flatpak Steam) and Windows 10/11.
 - In-game warning, with the repository address, when the script isn't installed.
 
+[1.8.0]: https://github.com/ahlrodrigues/PZBackup/releases/tag/v1.8.0
 [1.7.0]: https://github.com/ahlrodrigues/PZBackup/releases/tag/v1.7.0
 [1.6.0]: https://github.com/ahlrodrigues/PZBackup/releases/tag/v1.6.0
 [1.5.0]: https://github.com/ahlrodrigues/PZBackup/releases/tag/v1.5.0

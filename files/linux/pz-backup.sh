@@ -1,6 +1,6 @@
 #!/bin/bash
 # pz-backup.sh — automatic and manual save backups for Project Zomboid (Linux)
-# Version 1.7.0 — https://github.com/ahlrodrigues/PZBackup — MIT License
+# Version 1.8.0 — https://github.com/ahlrodrigues/PZBackup — MIT License
 #
 # Requires: bash. Recommended: python3 (beeps and players.db death check)
 #           and paplay/pw-play/aplay (sound). Without python3 backups still work.
@@ -22,7 +22,7 @@
 #                      (also serves the PZ Backup mod's keys and restore window)
 #   Older Portuguese command names still work: jogo = game, limpar = clean.
 
-VERSION="1.7.0"                           # updated by tools/bump-version.sh
+VERSION="1.8.0"                           # updated by tools/bump-version.sh
 
 # ---------------- Settings ----------------
 INTERVAL=5                                # minutes between automatic backups
@@ -74,7 +74,19 @@ mkdir -p "$DESTINO"
 SUBST="$DESTINO/replaced"                 # saves replaced by a restore or removed by cleanup
 # Migration: older versions used the "substituidos" folder
 if [ -d "$DESTINO/substituidos" ] && [ ! -e "$SUBST" ]; then mv "$DESTINO/substituidos" "$SUBST"; fi
-LUA_DIR="$BASE/Lua"                       # folder where the PZ Backup mod exchanges messages
+# Folder where the PZ Backup mod exchanges messages with this script. Newer game builds
+# (and Flatpak Steam) keep a mod's files in Zomboid/mod_storage/<mod id>/ instead of
+# Zomboid/Lua/, so use whichever of the two the mod last wrote to (by its info file).
+escolher_lua_dir() {
+  local c t best="" best_t=0
+  for c in "$BASE"/mod_storage/[Pp][Zz][Bb]ackup* "$BASE/Lua"; do
+    [ -d "$c" ] || continue
+    t=$(stat -c %Y "$c/pzbackup_info.txt" 2>/dev/null || echo 0)
+    if [ "$t" -gt "$best_t" ] || [ -z "$best" ]; then best="$c"; best_t=$t; fi
+  done
+  echo "${best:-$BASE/Lua}"
+}
+LUA_DIR="$(escolher_lua_dir)"              # folder where the PZ Backup mod exchanges messages
 INFO_DIR="$DESTINO/.info"                 # per-backup details (character, days, kills, mods)
 PINS="$DESTINO/.pinned"                   # pinned backups, one name per line
 MORTES="$DESTINO/.deaths"                 # recorded deaths: "mode/world|unix time" per line

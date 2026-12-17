@@ -5,7 +5,7 @@
 **Downloads:** <https://github.com/ahlrodrigues/PZBackup/releases> ·
 **Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3821180981> ·
 *English:* [README.md](README.md)
-Versão 1.7.0 · Mod ID `PZBackupAHLR` · Workshop ID `3821180981` · Licença [MIT](LICENSE) · Build 42
+Versão 1.8.0 · Mod ID `PZBackupAHLR` · Workshop ID `3821180981` · Licença [MIT](LICENSE) · Build 42
 
 Você passou três semanas montando a base perfeita. Cerca dupla, horta, gerador,
 estoque de feijão enlatado pra sobreviver ao fim do mundo duas vezes. Aí abriu uma
@@ -310,7 +310,7 @@ backup automático **espera** e tenta de novo a cada 20 segundos:
 | Perigo | Quando |
 |---|---|
 | Zumbis | Te perseguindo, ou vivos a até 8 quadrados no mesmo andar |
-| Pânico | 50% ou mais |
+| Pânico | 50% ou mais (o limite fica em Opções; padrão 50%) |
 | Sangramento | Qualquer parte do corpo sangrando |
 | Fogo | Você pegando fogo |
 | Saúde | Abaixo de 25% |

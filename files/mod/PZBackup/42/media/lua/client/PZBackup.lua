@@ -58,7 +58,7 @@ local TECLA_NOTA_PADRAO      = Keyboard.KEY_F7
 local INTERVALO_LEITURA = 30   -- ticks between status reads (~0.5 s)
 
 local opcaoBackup, opcaoRestaurar, opcaoApagarMortos, opcaoRestaurarAuto = nil, nil, nil, nil
-local opcaoNota, opcaoMargem, opcaoAdiarPerigo = nil, nil, nil
+local opcaoNota, opcaoMargem, opcaoAdiarPerigo, opcaoPanico = nil, nil, nil, nil
 local APAGAR_MORTOS_PADRAO = true
 local RESTAURAR_AUTO_PADRAO = true
 local ADIAR_PERIGO_PADRAO = true
@@ -68,7 +68,9 @@ PZBackup.MARGENS = { 0, 30, 60, 120, 300 }
 local MARGEM_PADRAO_ITEM = 3            -- 60 s
 local INTERVALO_PERIGO = 120            -- ticks between danger checks (~2 s)
 PZBackup.PERIGO_RAIO = 8                -- tiles: zombies closer than this count as danger
-PZBackup.PERIGO_PANICO = 50             -- % panic that counts as danger
+-- Panic (%) that counts as danger, chosen in Options (order = dropdown order; 0 = off)
+PZBackup.PANICOS = { 0, 25, 50, 75, 100 }
+local PANICO_PADRAO_ITEM = 3            -- 50 %
 PZBackup.PERIGO_SAUDE = 25              -- health % below this counts as danger
 PZBackup.SEGUNDOS_AUTO = 10          -- countdown before closing the game and restoring
 local ultimoStatusId = nil
@@ -214,7 +216,7 @@ end
 ------------------------------------------------------------------------
 -- Danger: automatic backups wait while the character is in trouble, so the
 -- newest backup isn't taken seconds before a death. Reasons (codes):
---   zumbis = zombies chasing or very close, panico = panic >= 50%,
+--   zumbis = zombies chasing or very close, panico = panic >= the Options level (default 50%),
 --   sangrando = bleeding, fogo = on fire, saude = health below 25%
 -- (bites are not danger: a bitten character stays bitten; those backups are
 --  flagged in red instead and skipped by the auto-restore)
@@ -240,7 +242,8 @@ function PZBackup.avaliarPerigo()
     if not p or p:isDead() then return {} end
     local motivos = {}
     if zumbisPerto(p) then table.insert(motivos, "zumbis") end
-    if lerStat(p:getStats(), CharacterStat.PANIC) >= PZBackup.PERIGO_PANICO then
+    local limite = PZBackup.limitePanico()
+    if limite > 0 and lerStat(p:getStats(), CharacterStat.PANIC) >= limite then
         table.insert(motivos, "panico")
     end
     local bd = p:getBodyDamage()
@@ -441,6 +444,12 @@ local function criarOpcoes()
     end
     opcaoAdiarPerigo = opcoes:addTickBox("adiarPerigo", PZBackup.T("opt_adiar_perigo"),
         ADIAR_PERIGO_PADRAO, PZBackup.T("opt_adiar_perigo_dica"))
+    -- Panic level that postpones the automatic backup. Order must match PZBackup.PANICOS
+    opcaoPanico = opcoes:addComboBox("limitePanico", PZBackup.T("opt_panico"), PZBackup.T("opt_panico_dica"))
+    for i, pct in ipairs(PZBackup.PANICOS) do
+        local nome = (pct == 0) and PZBackup.T("opt_panico_off") or PZBackup.T("opt_panico_pct", pct)
+        opcaoPanico:addItem(nome, i == PANICO_PADRAO_ITEM)
+    end
     opcaoApagarMortos = opcoes:addTickBox("apagarMortos", PZBackup.T("opt_apagar_mortos"),
         APAGAR_MORTOS_PADRAO, PZBackup.T("opt_apagar_mortos_dica"))
     -- Called when the player applies the options
@@ -463,6 +472,11 @@ end
 -- Death margin in seconds (0 = off)
 function PZBackup.margemMorte()
     return PZBackup.MARGENS[opcaoMargem:getValue()] or PZBackup.MARGENS[MARGEM_PADRAO_ITEM]
+end
+
+-- Panic % that postpones the automatic backup (0 = panic ignored)
+function PZBackup.limitePanico()
+    return PZBackup.PANICOS[opcaoPanico:getValue()] or PZBackup.PANICOS[PANICO_PADRAO_ITEM]
 end
 
 function PZBackup.salvarConfig()
